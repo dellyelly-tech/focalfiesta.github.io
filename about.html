@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focal Fiesta — About</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --bone: #EDEAE3;
+    --stone: #C9C3B8;
+    --warmgrey: #857C72;
+    --deepbrown: #2B2723;
+    --warmblack: #151310;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bone);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    color: var(--warmblack);
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bone);
+    padding: 22px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--warmblack);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-logo em {
+    font-weight: 300;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warmblack);
+    text-decoration: none;
+    opacity: 0.55;
+    font-weight: 400;
+  }
+
+  .nav-links a.active { opacity: 1; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    padding: 100px 60px 80px;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--warmgrey);
+    font-weight: 400;
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1.02;
+    color: var(--warmblack);
+    letter-spacing: -0.02em;
+  }
+
+  .page-intro {
+    font-size: 22px;
+    line-height: 1.7;
+    color: var(--warmblack);
+    font-weight: 300;
+    padding-bottom: 8px;
+  }
+
+  .page-intro-sub {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--warmgrey);
+    font-style: italic;
+    margin-top: 20px;
+  }
+
+  /* ── BOOTH SECTION ── */
+  .booth-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 700px;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .booth-image {
+    background: #c8c4bc;
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+  }
+
+  .booth-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .booth-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 600px;
+  }
+
+  .booth-image-placeholder span {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warmgrey);
+    opacity: 0.5;
+  }
+
+  .booth-text {
+    padding: 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .booth-text .eyebrow { margin-bottom: 24px; }
+
+  .booth-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--warmblack);
+    margin-bottom: 36px;
+    letter-spacing: -0.01em;
+  }
+
+  .booth-body {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--warmblack);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .booth-body + .booth-body {
+    color: var(--warmgrey);
+    font-style: italic;
+  }
+
+  /* ── SERVICE SECTION ── */
+  .service-section {
+    padding: 120px 60px;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .service-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .service-label {
+    position: sticky;
+    top: 100px;
+  }
+
+  .service-label .eyebrow { margin-bottom: 16px; }
+
+  .service-label-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--warmblack);
+    letter-spacing: -0.01em;
+  }
+
+  .service-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .service-point {
+    padding: 44px 0;
+    border-top: 1px solid var(--stone);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .service-point:last-child {
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--stone);
+    font-weight: 400;
+    padding-top: 4px;
+  }
+
+  .service-point-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--warmblack);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .service-point-content p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--warmgrey);
+    font-weight: 300;
+  }
+
+  /* ── OCCASIONS ── */
+  .occasions {
+    background: var(--deepbrown);
+    padding: 120px 60px;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .occasions-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .occasions .eyebrow {
+    color: var(--warmgrey);
+    margin-bottom: 40px;
+  }
+
+  .occasions-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--bone);
+    line-height: 1.1;
+    margin-bottom: 36px;
+    letter-spacing: -0.01em;
+  }
+
+  .occasions-body {
+    font-size: 19px;
+    line-height: 1.8;
+    color: var(--warmgrey);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* ── PACKAGES CTA ── */
+  .packages-cta {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--warmblack);
+    letter-spacing: -0.01em;
+  }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cta-body {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--warmgrey);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--warmblack);
+    color: var(--bone);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deepbrown);
+    padding: 44px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bone);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer-logo em {
+    font-weight: 300;
+    font-style: italic;
+    text-transform: none;
+  }
+
+  .footer-centre {
+    font-size: 13px;
+    color: var(--warmgrey);
+    text-align: center;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .footer-right {
+    font-size: 12px;
+    color: var(--warmgrey);
+    text-align: right;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .page-header { padding: 60px 24px 48px; }
+    .page-title { font-size: 40px; }
+    .booth-section { grid-template-columns: 1fr; }
+    .booth-image { min-height: 300px; }
+    .booth-image-placeholder { min-height: 300px; }
+    .booth-text { padding: 48px 24px; }
+    .booth-heading { font-size: 34px; }
+    .service-section { padding: 80px 24px; }
+    .service-inner { grid-template-columns: 1fr; gap: 48px; }
+    .service-label { position: static; }
+    .service-label-heading { font-size: 34px; }
+    .service-point { grid-template-columns: 48px 1fr; gap: 16px; }
+    .packages-cta { grid-template-columns: 1fr; gap: 32px; padding: 80px 24px; }
+    .cta-heading { font-size: 38px; }
+    .btn-primary { width: 100%; text-align: center; }
+    footer { grid-template-columns: 1fr; gap: 20px; padding: 44px 24px; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Focal <em>fiesta</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="#">How It Works</a></li>
+    <li><a href="#">Enquire</a></li>
+    <li><a href="#">The Photos</a></li>
+    <li><a href="#">FAQ</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div>
+    <span class="eyebrow">About</span>
+    <h1 class="page-title">A photo booth<br>that takes<br>photography<br>seriously.</h1>
+  </div>
+</section>
+
+<!-- BOOTH SECTION -->
+<section class="booth-section">
+  <div class="booth-image">
+    <div class="booth-image-placeholder">
+      <span>Booth photo</span>
+      <span>Outdoor / garden setting</span>
+    </div>
+  </div>
+  <div class="booth-text">
+    <span class="eyebrow">The setup</span>
+    <h2 class="booth-heading">Built to sit<br>comfortably in<br>any space.</h2>
+    <p class="booth-body">The booth is a custom mahogany open-air design. It arrives, settles into the room, and draws guests in naturally without needing to announce itself.</p>
+    <p class="booth-body">DSLR photography, professional studio lighting and a vintage prop suitcase. Everything chosen to produce photographs that look like photographs, not screenshots.</p>
+  </div>
+</section>
+
+<!-- SERVICE SECTION -->
+<section class="service-section">
+  <div class="service-inner">
+    <div class="service-label">
+      <span class="eyebrow">How we work</span>
+      <h2 class="service-label-heading">Present for<br>every moment.</h2>
+    </div>
+    <div class="service-points">
+      <div class="service-point">
+        <span class="service-num">01</span>
+        <div class="service-point-content">
+          <h3>Two attendants. The whole time.</h3>
+          <p>Focal Fiesta operates with two on-site attendants for every booking. We manage the setup, guide guests through the experience, and stay present until the final shot. This is not a drop-off service.</p>
+        </div>
+      </div>
+      <div class="service-point">
+        <span class="service-num">02</span>
+        <div class="service-point-content">
+          <h3>Arrival to final shot.</h3>
+          <p>We handle everything from the moment we arrive. Equipment is set up before your guests, managed throughout, and packed away quietly at the end. Nothing for you to think about.</p>
+        </div>
+      </div>
+      <div class="service-point">
+        <span class="service-num">03</span>
+        <div class="service-point-content">
+          <h3>Every occasion.</h3>
+          <p>Weddings, birthdays, corporate events, celebrations of life. Every event feels different. The standard stays the same.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section class="occasions">
+  <div class="occasions-inner">
+    <span class="eyebrow">Every occasion</span>
+    <h2 class="occasions-heading">The setup works.<br>Whatever the day.</h2>
+    <p class="occasions-body">Weddings, birthdays, corporate events, celebrations of life. The occasion changes. The approach doesn't. Every event deserves photographs worth keeping — and every guest deserves to be captured properly.</p>
+  </div>
+</section>
+
+<!-- PACKAGES CTA -->
+<section class="packages-cta">
+  <h2 class="cta-heading">See what's<br>included.</h2>
+  <div class="cta-right">
+    <p class="cta-body">Three packages, clearly priced. Digital or print. Additional hours available. Everything you need to know before you enquire.</p>
+    <a href="#" class="btn-primary">View Packages</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Focal <em>fiesta</em></div>
+  <div class="footer-centre">
+    Based in Yorkshire, available beyond.<br>
+    <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ff979a939390bf99909c9e9399969a8c8b9ed19c9092">[email&#160;protected]</a>
+  </
